@@ -1,7 +1,13 @@
 require("nvchad.configs.lspconfig").defaults()
 
-local servers = { "html", "cssls", "ts_ls", "svelte", "roslyn_ls", "pyright" }
+local servers = { "html", "cssls", "ts_ls", "svelte", "roslyn_ls", "pyright", "jsonls" }
 vim.lsp.enable(servers)
+
+-- Auto-suggest/validate against schemas picked by filename from schemastore.org
+local schemastore = require "schemastore"
+vim.lsp.config("jsonls", {
+  settings = { json = { schemas = schemastore.json.schemas(), validate = { enable = true } } },
+})
 
 local cli_config_root = vim.env.CLI_CONFIG_ROOT
 if cli_config_root then

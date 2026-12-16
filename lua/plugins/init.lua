@@ -119,6 +119,7 @@ return {
   },
   {
     "neovim/nvim-lspconfig",
+    dependencies = { "b0o/SchemaStore.nvim" }, -- JSON schema catalog for jsonls
     config = function()
       require "configs.lspconfig"
     end,
